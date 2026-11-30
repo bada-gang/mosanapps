@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강릉 나들이 계획서</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
+        body { font-family: 'Gowun Dodum', sans-serif; background-color: #e0f7fa; color: #333; display: flex; justify-content: center; padding: 20px; }
+        .container { background-color: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        h1 { text-align: center; color: #00796b; font-size: 24px; margin-bottom: 5px; }
+        p.subtitle { text-align: center; color: #666; margin-bottom: 20px; font-size: 14px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #004d40; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 10px; border: 2px solid #b2dfdb; border-radius: 10px; box-sizing: border-box; font-family: inherit; margin-bottom: 5px; }
+        .inline-group { display: flex; gap: 10px; }
+        .inline-item { flex: 1; }
+        .dynamic-row { display: flex; gap: 5px; align-items: center; margin-bottom: 5px; }
+        .add-btn, .remove-btn { padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .add-btn { background-color: #b2dfdb; color: #004d40; width: 100%; margin-bottom: 10px; }
+        .remove-btn { background-color: #ffcdd2; color: #c62828; }
+        button.submit-btn { width: 100%; padding: 15px; background-color: #00897b; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        
+        #result-wrapper { display: none; margin-top: 10px; }
+        #ticket-content { border: 3px dashed #00897b; border-radius: 15px; padding: 20px; background-color: #f1fdfa; position: relative; margin-bottom: 20px; overflow: hidden; z-index: 1; }
+        #ticket-content h2 { color: #00695c; text-align: center; border-bottom: 2px solid #b2dfdb; padding-bottom: 10px; margin-top: 0; }
+        .ticket-info { margin: 15px 0; line-height: 1.8; color: #333; }
+        .ticket-info span.title { font-weight: bold; color: #004d40; display: inline-block; width: 85px; }
+        .total-budget { font-size: 18px; text-align: center; font-weight: bold; color: #d32f2f; background: #ffcdd2; padding: 10px; border-radius: 10px; margin-top: 15px; }
+        
+        #stamp { position: absolute; bottom: 20px; right: 15px; width: 90px; height: 90px; transform: rotate(-15deg); opacity: 0.85; z-index: 10; mix-blend-mode: multiply; }
+        .btn-group { display: flex; gap: 10px; }
+        #save-btn { background-color: #1976d2; flex: 1; padding: 12px; color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        #reset-btn { background-color: #757575; flex: 1; padding: 12px; color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="plan-form">
+        <h1>🌊 강릉 나들이 계획서 🌊</h1>
+        <p class="subtitle">우리 반 친구들의 추천을 바탕으로 가족 여행을 계획해 봐요!</p>
+
+        <div class="inline-group">
+            <div class="form-group inline-item">
+                <label>👨‍👩‍👧‍👦 가족 이름</label>
+                <input type="text" id="familyName" placeholder="예: 행복한 지우네">
+            </div>
+            <div class="form-group inline-item">
+                <label>🔢 가족 인원수</label>
+                <input type="number" id="familyCount" placeholder="예: 4" min="1">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>📍 추천 코스 (장소)</label>
+            <div id="course-container">
+                <div class="dynamic-row"><input type="text" class="course-input" placeholder="장소 입력 (예: 오죽헌)"><button class="remove-btn" onclick="this.parentElement.remove()">X</button></div>
+            </div>
+            <button class="add-btn" onclick="addInput('course-container', '장소 입력', 'course-input')">+ 코스 추가</button>
+        </div>
+
+        <div class="form-group">
+            <label>🍽️ 식사 선택 (1인 기준)</label>
+            <div id="meal-container">
+                <div class="dynamic-row">
+                    <input type="text" class="meal-name" placeholder="음식명 (예: 장칼국수)" style="flex: 2;">
+                    <input type="number" class="meal-price" placeholder="가격" style="flex: 1;" value="0">
+                    <button class="remove-btn" onclick="this.parentElement.remove()">X</button>
+                </div>
+            </div>
+            <button class="add-btn" onclick="addMealExp('meal-container', '음식명', 'meal-name', 'meal-price')">+ 식사 추가</button>
+        </div>
+
+        <div class="form-group">
+            <label>🎟️ 체험/입장료 (1인 기준)</label>
+            <div id="exp-container">
+                <div class="dynamic-row">
+                    <input type="text" class="exp-name" placeholder="체험명 (예: 아르떼뮤지엄)" style="flex: 2;">
+                    <input type="number" class="exp-price" placeholder="가격" style="flex: 1;" value="0">
+                    <button class="remove-btn" onclick="this.parentElement.remove()">X</button>
+                </div>
+            </div>
+            <button class="add-btn" onclick="addMealExp('exp-container', '체험명', 'exp-name', 'exp-price')">+ 체험 추가</button>
+        </div>
+
+        <div class="form-group">
+            <label>🙋‍♀️ 나의 역할</label>
+            <input type="text" id="myRole" placeholder="예: 사진사, 길잡이, 맛집 탐지기">
+        </div>
+
+        <button class="submit-btn" onclick="generateTicket()">계획서 발권하기 🎫</button>
+    </div>
+
+    <div id="result-wrapper">
+        <div id="ticket-content">
+            <h2>✈️ 주말 강릉 여행 티켓 ✈️</h2>
+            <div class="ticket-info">
+                <p><span class="title">가족 이름:</span> <span id="res-family"></span></p>
+                <p><span class="title">가족 인원수:</span> <span id="res-count"></span>명</p>
+                <p><span class="title">여행 코스:</span> <span id="res-course"></span></p>
+                <p><span class="title">나의 역할:</span> <span id="res-role"></span></p>
+            </div>
+            <div class="total-budget" id="res-budget">총 예상 경비: 0원</div>
+            
+            <div id="stamp">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="50,5 61,35 95,35 68,55 78,85 50,65 22,85 32,55 5,35 39,35" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round"/>
+                    <text x="50" y="55" font-family="'Gowun Dodum', sans-serif" font-size="16" text-anchor="middle" fill="#d32f2f" font-weight="bold">별빛여행사</text>
+                </svg>
+            </div>
+        </div>
+        <div class="btn-group">
+            <button id="save-btn" onclick="saveTicket()">이미지로 저장 📥</button>
+            <button id="reset-btn" onclick="resetForm()">다시 작성 🔄</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function addInput(containerId, placeholder, className) {
+        const container = document.getElementById(containerId);
+        const div = document.createElement('div');
+        div.className = 'dynamic-row';
+        div.innerHTML = `<input type="text" class="${className}" placeholder="${placeholder}"><button class="remove-btn" onclick="this.parentElement.remove()">X</button>`;
+        container.appendChild(div);
+    }
+
+    function addMealExp(containerId, placeholder, nameClass, priceClass) {
+        const container = document.getElementById(containerId);
+        const div = document.createElement('div');
+        div.className = 'dynamic-row';
+        div.innerHTML = `<input type="text" class="${nameClass}" placeholder="${placeholder}" style="flex: 2;">
+                         <input type="number" class="${priceClass}" placeholder="가격" style="flex: 1;" value="0">
+                         <button class="remove-btn" onclick="this.parentElement.remove()">X</button>`;
+        container.appendChild(div);
+    }
+
+    function generateTicket() {
+        const familyName = document.getElementById('familyName').value || '우리 가족';
+        const familyCount = parseInt(document.getElementById('familyCount').value) || 1;
+        const myRole = document.getElementById('myRole').value || '신나게 즐기기';
+
+        const courses = Array.from(document.querySelectorAll('.course-input')).map(input => input.value).filter(val => val.trim() !== '');
+        const courseStr = courses.length > 0 ? courses.join(' ➔ ') : '강릉 명소 둘러보기';
+
+        let totalPerPerson = 0;
+        document.querySelectorAll('.meal-price').forEach(input => totalPerPerson += parseInt(input.value) || 0);
+        document.querySelectorAll('.exp-price').forEach(input => totalPerPerson += parseInt(input.value) || 0);
+        
+        const finalBudget = totalPerPerson * familyCount;
+
+        document.getElementById('res-family').innerText = familyName;
+        document.getElementById('res-count').innerText = familyCount;
+        document.getElementById('res-course').innerText = courseStr;
+        document.getElementById('res-role').innerText = myRole;
+        document.getElementById('res-budget').innerHTML = `총 예상 경비: ${finalBudget.toLocaleString()}원<br><span style="font-size:12px; color:#666;">(1인 ${totalPerPerson.toLocaleString()}원 × ${familyCount}명)</span>`;
+
+        document.getElementById('plan-form').style.display = 'none';
+        document.getElementById('result-wrapper').style.display = 'block';
+    }
+
+    function resetForm() {
+        document.getElementById('plan-form').style.display = 'block';
+        document.getElementById('result-wrapper').style.display = 'none';
+    }
+
+    function saveTicket() {
+        const btn = document.getElementById('save-btn');
+        const originalText = btn.innerText;
+        btn.innerText = "저장 중...";
+        
+        html2canvas(document.getElementById('ticket-content'), { scale: 2, backgroundColor: "#f1fdfa" }).then(canvas => {
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = '우리가족_강릉여행_티켓.png';
+            link.click();
+            btn.innerText = originalText;
+        });
+    }
+</script>
+
+</body>
+</html>

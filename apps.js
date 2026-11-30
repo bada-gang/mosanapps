@@ -15,14 +15,19 @@ window.SITE = {
 };
 
 window.APPS = [
+  {"title":"급식 순서 추첨기","desc":"추첨 버튼을 눌러 오늘의 급식 순서를 정해요.","url":"https://별빛반.my.canva.site/cceydqs0ftz0fw4d","category":"학급","tags":["추첨","급식"],"icon":"assets/icons/lunch.png","visible":true},
   {"title":"대진표","desc":"인원과 방식에 맞게 유연하게 변경 가능한 대진표","url":"https://bada-gang.github.io/league/%EB%8C%80%EC%A7%84%ED%91%9C.html","category":"학급","tags":["경기","학급 행사"],"icon":"assets/icons/league.png","visible":true},
   {"title":"랜덤 발표자 뽑기","desc":"발표자를 무작위로 뽑아요.","url":"https://switchseat.netlify.app/","category":"학급","tags":["발표","뽑기"],"icon":"assets/icons/picker.png","visible":true},
   {"title":"발표 로켓","desc":"번호 뽑기","url":"https://bada-gang.github.io/randomnumber/","category":"학급","tags":["번호 뽑기"],"icon":"assets/icons/rocket.png","visible":true},
+  {"title":"불소 양치 확인","desc":"학년별 명단에서 이름표를 눌러 오늘 불소 양치를 했는지 확인하고 기록해요.","url":"https://harmonious-frangipane-a6d2d0.netlify.app/","category":"학급","tags":["보건","출석 확인"],"icon":"assets/icons/fluoride.png","visible":true},
   {"title":"자리 배치","desc":"자유로운 책상 배치가 가능해요.","url":"https://bada-gang.github.io/seat/%EC%9E%90%EB%A6%AC%EB%B0%94%EA%BE%B8%EA%B8%B0.html","category":"학급","tags":["교사용"],"icon":"assets/icons/seat.png","visible":true},
+  {"title":"청소 당번 추첨기","desc":"청소 구역과 당번을 무작위로 뽑아요.","url":"","category":"학급","tags":["추첨","청소"],"icon":"assets/icons/cleaning.png","visible":true},
   {"title":"체크리스트","desc":"오늘 할 일을 학생들이 직접 확인하고 체크할 수 있어요.","url":"https://bada-gang.github.io/checklist/","category":"학급","tags":["전학년","할 일"],"icon":"assets/icons/checklist.png","visible":true},
+  {"title":"강릉 나들이 계획서","desc":"추천 코스·식사·체험을 골라 가족 여행 경비를 계산하고 여행 티켓을 만들어요.","url":"apps/gangneung-trip.html","category":"수업","tags":["지역 탐구","경비 계산"],"icon":"assets/icons/trip.png","visible":true},
   {"title":"모산 타자왕","desc":"안전 주제 문장으로 타자를 연습하고 명예의 전당에 도전해요.","url":"https://mosan-typing.vercel.app/","category":"수업","tags":["타자 연습","안전교육"],"icon":"assets/icons/typing.png","visible":true},
   {"title":"생각 구름","desc":"워드클라우드","url":"https://wordcloud-bada.netlify.app/","category":"수업","tags":["워드클라우드","의견 모으기"],"icon":"assets/icons/wordcloud.png","visible":true},
   {"title":"시계 모형","desc":"2학년 '시각과 시간' 단원에서 쓰는 시계 모형이에요.","url":"https://bada-gang.github.io/clock/","category":"수업","tags":["2학년","수학"],"icon":"assets/icons/clock.png","visible":true},
+  {"title":"합리적 소비 인생게임","desc":"용돈으로 꼭 필요한 물건을 비교해 사고 저축까지 해 보는 경제 게임이에요.","url":"apps/smart-consumer.html","category":"수업","tags":["경제 교육","합리적 선택"],"icon":"assets/icons/consumer.png","visible":true},
   {"title":"구구 마을","desc":"곱셈과 나눗셈을 연습할 수 있는 힐링 게임이에요.","url":"https://googoodan3d.netlify.app/","category":"놀이","tags":["수학","구구단"],"icon":"assets/icons/googoodan.png","visible":true},
   {"title":"호박고누 놀이","desc":"호박 모양 판 위에서 말을 움직여 상대를 가두는 우리 전통 놀이예요.","url":"apps/hobakgonu.html","category":"놀이","tags":["전통 놀이","2인"],"icon":"assets/icons/hobakgonu.png","visible":true},
   {"title":"숲속 나 찾기 (1·2학년)","desc":"나의 강점을 찾고 생활·학습·독서 습관을 스스로 점검해요.","url":"https://letter0033-star.github.io/forest_12/","category":"상담","tags":["1~2학년","자기 점검"],"icon":"assets/icons/forest12.png","visible":true},
