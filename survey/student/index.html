@@ -203,7 +203,7 @@
       .then(() => {
         const early = stopped();
         setBusy(false);
-        if (early) { begin(who); $('flash').textContent = '설문을 마쳤어요. 다음 친구가 시작해 주세요.'; $('flash').hidden = false; return; }
+        if (early) { begin(who); $('flash').textContent = '설문을 마쳤어요. 다음 학생이 시작해 주세요.'; $('flash').hidden = false; return; }
         show('done'); $('doneTitle').focus();
       })
       .catch(() => { setBusy(false); $('err').textContent = '제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 답은 그대로 남아 있습니다.'; });
@@ -219,7 +219,7 @@
     try { window.top.close(); } catch (e) {}
   };
   if (BOOT.who) { $('back').textContent = '답 지우고 다시 하기'; begin(BOOT.who); }
-  if (BOOT.who && BOOT.survey[BOOT.who].shared) $('finish').textContent = '다음 친구 설문하기';
+  if (BOOT.who && BOOT.survey[BOOT.who].shared) $('finish').textContent = '다음 학생 설문하기';
 </script>
 </body>
 </html>
