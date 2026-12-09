@@ -28,7 +28,7 @@ window.APPS = [
   {"title":"생각 구름","desc":"워드클라우드","url":"https://wordcloud-bada.netlify.app/","category":"수업","tags":["워드클라우드","의견 모으기"],"icon":"assets/icons/wordcloud.png","visible":true},
   {"title":"시계 모형","desc":"2학년 '시각과 시간' 단원에서 쓰는 시계 모형이에요.","url":"https://bada-gang.github.io/clock/","category":"수업","tags":["2학년","수학"],"icon":"assets/icons/clock.png","visible":true},
   {"title":"합리적 소비 인생게임","desc":"용돈으로 꼭 필요한 물건을 비교해 사고 저축까지 해 보는 경제 게임이에요.","url":"apps/smart-consumer.html","category":"수업","tags":["경제 교육","합리적 선택"],"icon":"assets/icons/consumer.png","visible":true},
-  {"title":"구구 마을","desc":"곱셈과 나눗셈을 연습할 수 있는 힐링 게임이에요.","url":"https://googoodan3d.netlify.app/","category":"놀이","tags":["수학","구구단"],"icon":"assets/icons/googoodan.png","visible":true},
+  {"title":"구구 마을","desc":"곱셈과 나눗셈을 연습할 수 있는 힐링 게임이에요.","url":"https://99village.simhanim.workers.dev/","category":"놀이","tags":["수학","구구단"],"icon":"assets/icons/googoodan.png","visible":true},
   {"title":"호박고누 놀이","desc":"호박 모양 판 위에서 말을 움직여 상대를 가두는 우리 전통 놀이예요.","url":"apps/hobakgonu.html","category":"놀이","tags":["전통 놀이","2인"],"icon":"assets/icons/hobakgonu.png","visible":true},
   {"title":"숲속 나 찾기 (1·2학년)","desc":"나의 강점을 찾고 생활·학습·독서 습관을 스스로 점검해요.","url":"https://letter0033-star.github.io/forest_12/","category":"상담","tags":["1~2학년","자기 점검"],"icon":"assets/icons/forest12.png","visible":true},
   {"title":"숲속 나 찾기 (3~6학년)","desc":"나의 강점을 찾고 생활·학습·독서 습관을 스스로 점검해요.","url":"https://letter0033-star.github.io/forest/","category":"상담","tags":["3~6학년","자기 점검"],"icon":"assets/icons/forest.png","visible":true},
